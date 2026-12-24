@@ -1,0 +1,47 @@
+name: Release
+
+# Tag pushes and manual runs need write access here, so forks can't trigger this; the job guard stops it running in a fork's copy.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release, e.g. v1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'seanturner026/mk64-200cc'
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Check tag matches mod.toml version
+        run: .github/scripts/check_tag_version.py "$TAG"
+
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y clang lld cmake
+
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+        with:
+          tool: just@1.42.4
+
+      - name: Set up
+        run: just setup
+
+      - name: Build mod
+        run: just build
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" build/mk64_200cc.nrm --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
