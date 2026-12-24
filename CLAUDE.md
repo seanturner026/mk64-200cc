@@ -18,6 +18,7 @@ Keep entries short and factual. Don't record what the code or git history alread
 - `src/cc200.c`: menu entry, selection, label drawing, results-screen hooks, top-speed scaling, trophy-save skip.
 - `src/shells.c`: patched shell movement so shells scale with 200cc speed.
 - `src/assets/label_200cc.inc.c`: generated "200cc" label texture; regenerate with `tools/label_200cc.py` (its docstring has the steps).
+- `thumb.png`: mod thumbnail for the mod menu and mk64recomp.com (the label scaled 3x on a checkered background).
 - `mod.toml`: manifest and the `speed_multiplier` config option.
 - `mk64/`, `MarioKart64RecompSyms/`: submodules (decomp headers, recomp symbols). Init with plain `git submodule update --init`; recursive isn't needed.
 
