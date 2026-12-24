@@ -45,9 +45,9 @@ Steps are in README.md; keep them current there. CI runs the same `just` recipes
 
 ## Release
 
-1. Bump `version` in `mod.toml` and commit.
-2. Push a tag `v<version>`. `.github/workflows/release.yaml` builds on Linux and attaches the `.nrm` to a GitHub release.
-   It refuses tags that don't match `mod.toml`, and only runs in `seanturner026/mk64-200cc` (never in forks).
+1. Bump `version` in `mod.toml` and merge.
+2. Publish a GitHub release with tag `v<version>` (or push the tag). `.github/workflows/release.yaml` builds on Linux and
+   attaches `mk64_200cc.nrm`, creating the release if it doesn't exist. It refuses tags that don't match `mod.toml`.
 
 ## Not done yet
 
