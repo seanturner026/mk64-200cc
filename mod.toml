@@ -8,7 +8,7 @@
 id = "mk64_200cc"
 
 # Version of this mod.
-version = "1.0.0"
+version = "1.0.1"
 
 # The name that will show up for this mod in the mod menu. This should be human readable.
 display_name = "200cc"
@@ -58,7 +58,7 @@ func_reference_syms_file = "MarioKart64RecompSyms/mk64.us.syms.toml"
 data_reference_syms_files = [ "MarioKart64RecompSyms/mk64.us.datasyms.toml" ]
 
 # Additional files to include in the mod.
-additional_files = [ ]
+additional_files = [ "thumb.png" ]
 
 [[manifest.config_options]]
 id = "speed_multiplier"
