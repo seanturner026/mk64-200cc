@@ -1,41 +1,23 @@
-# Mario Kart 64: Recompiled Mod Template
+# 200cc for Mario Kart 64: Recompiled
 
-This is an example mod for Mario Kart 64: Recompiled that can be used as a template for creating mods. It has a basic build system, headers, sample code, and a mod config toml.
+Adds a 200cc option to Grand Prix and Versus in [Mario Kart 64: Recompiled](https://github.com/sonicdcer/MarioKart64Recomp).
 
-Example code for using the recompui API to build ingame UI can be found in the `ui-example` branch.
+- 200cc appears on the CC menu after the other options, with no unlock needed.
+- Karts, CPU racers, and shells all speed up together.
+- Top speed is configurable in the mod menu ("200cc Speed Multiplier", 1.0x to 2.0x of 150cc, default 1.25x).
+- 200cc Grand Prix trophies aren't saved, so your 150cc trophies are never overwritten.
 
-### Writing mods
-See [this document](https://hackmd.io/fMDiGEJ9TBSjomuZZOgzNg) for an explanation of the modding framework, including how to write function patches and perform interop between different mods.
+## Install
 
-### Tools
-You'll need to install `clang` and `make` to build this template.
-* On Windows, using [chocolatey](https://chocolatey.org/) to install both is recommended. The packages are `llvm` and `make` respectively.
-  * The LLVM 19.1.0 [llvm-project](https://github.com/llvm/llvm-project) release binary, which is also what chocolatey provides, does not support MIPS correctly. The solution is to install 18.1.8 instead, which can be done in chocolatey by specifying `--version 18.1.8` or by downloading the 18.1.8 release directly.
-* On Linux, these can both be installed using your distro's package manager.
-* On MacOS, these can both be installed using Homebrew. Apple clang won't work, as you need a mips target for building the mod code.
+Download `mk64_200cc.nrm` from [Releases](../../releases) and, with the game closed, put it in the game's `mods` folder.
 
-On Linux and MacOS, you'll need to also ensure that you have the `zip` utility installed.
+## Building
 
-You'll also need to grab a build of the `RecompModTool` utility from the releases of [N64Recomp](https://github.com/N64Recomp/N64Recomp). You can also build it yourself from that repo if desired.
+Needs `just`, `make`, `cmake`, and clang + lld with MIPS support (on macOS, Homebrew's `llvm` and `lld`; Apple clang won't work).
 
-### Building
-* First, run `make` (with an optional job count) to build the mod code itself.
-* Next, run the `RecompModTool` utility with `mod.toml` as the first argument and the build dir (`build` in the case of this template) as the second argument.
-  * This will produce your mod's `.nrm` file in the build folder.
-  * If you're on MacOS, you may need to specify the path to the `clang` and `ld.lld` binaries using the `CC` and `LD` environment variables, respectively.
+```sh
+just setup   # once: fetches submodules and builds RecompModTool
+just build   # writes build/mk64_200cc.nrm
+```
 
-### Updating the Mario Kart 64 Decompilation Submodule
-Mods can also be made with newer versions of the Mario Kart 64 decompilation instead of the commit targeted by this repo's submodule.
-To update the commit of the decompilation that you're targeting, follow these steps:
-* Build the [N64Recomp](https://github.com/N64Recomp/N64Recomp) repo and copy the N64Recomp executable to the root of this repository.
-* Build the version of the Mario Kart 64 decompilation that you want to update to and copy the resulting .elf file to the root of this repository.
-* Update the `mk64` submodule in your clone of this repo to point to the commit you built in the previous step.
-* Run `N64Recomp generate_symbols.toml --dump-context`
-* Rename `dump.toml` and `data_dump.toml` to `mk64.us.rev1.syms.toml` and `mk64.us.rev1.datasyms.toml` respectively.
-  * Place both files in the `MarioKart64RecompSyms` folder.
-* Try building.
-  * If it succeeds, you're done.
-  * If it fails due to a missing header, create an empty header file in the `include/dummy_headers` folder, with the same path.
-    * For example, if it complains that `include/actor_types.h` is missing, create an empty `include/dummy_headers/actor_types.h` file.
-  * If RecompModTool fails due to a function "being marked as a patch but not existing in the original ROM", it's likely that function you're patching was renamed in the Mario Kart 64 decompilation.
-    * Find the relevant function in the map file for the old decomp commit, then go to that address in the new map file, and update the reference to this function in your code with the new name.
+Based on [MK64RecompModTemplate](https://github.com/sonicdcer/MK64RecompModTemplate).
